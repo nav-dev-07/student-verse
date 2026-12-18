@@ -1857,3 +1857,292 @@ input[type="range"].zine::-moz-range-thumb {
     transform: none;
   }
 }
+
+/* ---------- intro splash (~4s) ----------
+   one centred column: logo / STUDENTVERSE (+ -25% burst, top right) / sticker / loader
+   0.0  logo spins in       0.35 letters drop, centre outwards   1.35 sticker stamps
+   1.55 -25% burst pops     0.15–2.65 loader        2.75 colour stripes wipe up
+   3.22 stage hidden        3.25–3.96 stripes leave, revealing the page */
+@property --intro-n {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  animation: introDone 0s 4.05s forwards;
+}
+.intro.skip {
+  animation: introSkip 0.4s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+.intro-stage {
+  --bs: 1;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.6vh, 28px);
+  padding: 24px;
+  text-align: center;
+  background-color: var(--ink);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1.3px, transparent 1.7px);
+  background-size: 16px 16px;
+  color: var(--paper);
+  overflow: hidden;
+  animation:
+    introPunch 0.55s cubic-bezier(0.5, 0, 0.75, 0) 2.7s forwards,
+    introHide 0s 3.22s forwards;
+}
+@media (max-width: 760px), (max-height: 760px) {
+  .intro-stage {
+    --bs: 0.7;
+  }
+}
+.intro-logo {
+  width: calc(124px * var(--bs));
+  transform: scale(0);
+  animation: introLogo 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.05s forwards;
+}
+.intro-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.intro-mark {
+  position: relative;
+}
+/* the burst hangs off the word's top-right corner, so the word itself stays centred */
+.intro-burst {
+  position: absolute;
+  right: calc(-84px * var(--bs));
+  top: calc(-74px * var(--bs));
+  transform: scale(0);
+  animation: introBurst 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.55s forwards;
+}
+@media (max-width: 520px) {
+  .intro-burst {
+    --bs: 0.45; /* scales about its centre: offsets put that centre just past the word's corner */
+    right: -72px;
+    top: -66px;
+  }
+}
+.intro-burst > div {
+  animation: introRock 1.6s ease-in-out 2.05s infinite alternate;
+}
+.intro-word {
+  margin: 0;
+  font-size: clamp(50px, min(13vw, 22vh), 210px);
+  line-height: 0.95;
+  white-space: nowrap;
+}
+.intro-letter {
+  --r: -16deg;
+  display: inline-block;
+  color: var(--paper);
+  text-shadow: 0.04em 0.04em 0 var(--pink);
+  transform: translateY(-120%);
+  opacity: 0;
+  animation: introDrop 0.6s cubic-bezier(0.25, 1.4, 0.5, 1) calc(0.35s + var(--o) * 90ms) forwards;
+}
+.intro-letter:nth-child(even) {
+  --r: 14deg;
+}
+.intro-letter:nth-child(n + 8) {
+  text-shadow: 0.04em 0.04em 0 var(--paper);
+}
+.intro-sticker {
+  background: var(--white);
+  color: var(--ink);
+  font-size: clamp(14px, 2vw, 22px);
+  box-shadow: 4px 4px 0 var(--pink);
+  opacity: 0;
+  transform: scale(2.6) rotate(-14deg);
+  animation: introStamp 0.4s cubic-bezier(0.5, 0, 0.6, 1.4) 1.35s forwards;
+}
+.intro-load {
+  width: min(440px, 100%);
+  margin-top: clamp(4px, 2vh, 20px);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  animation: introFade 0.3s ease-out 0.1s forwards;
+}
+.intro-load-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.4em;
+  margin-bottom: 10px;
+}
+.intro-ticker {
+  display: inline-block;
+  width: 11ch; /* widest word, so the row doesn't shift as it ticks */
+  text-align: center;
+  height: 1.3em;
+  line-height: 1.3em;
+  overflow: hidden;
+  color: var(--orange);
+}
+.intro-ticker > span {
+  display: block;
+  animation: introTick 2.5s steps(6, jump-none) 0.15s both;
+}
+.intro-ticker > span > span {
+  display: block;
+}
+.intro-pct {
+  min-width: 4ch;
+  text-align: right;
+  counter-reset: n var(--intro-n);
+  animation: introCount 2.5s cubic-bezier(0.6, 0, 0.25, 1) 0.15s both;
+}
+.intro-pct::after {
+  content: counter(n) "%";
+}
+.intro-bar {
+  height: 12px;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.intro-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--pink), var(--violet), var(--blue), var(--cyan));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  animation: introFill 2.5s cubic-bezier(0.6, 0, 0.25, 1) 0.15s forwards;
+}
+.intro-wipe {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+.intro-wipe > span {
+  flex: 1;
+  margin-inline: -1px; /* no hairline gaps between stripes */
+  transform: translateY(101%);
+  animation:
+    introWipeIn 0.3s cubic-bezier(0.7, 0, 0.3, 1) calc(2.75s + var(--i) * 40ms) both,
+    introWipeOut 0.55s cubic-bezier(0.7, 0, 0.3, 1) calc(3.25s + var(--i) * 40ms) forwards;
+}
+/* the hero headline waits for the intro, so it rises as the page is revealed */
+body:has(.intro) .hero h1 .line > span {
+  animation-play-state: paused;
+}
+
+@keyframes introLogo {
+  0% {
+    transform: scale(0) rotate(-220deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes introDrop {
+  0% {
+    transform: translateY(-120%) rotate(var(--r));
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes introStamp {
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
+}
+@keyframes introBurst {
+  100% {
+    transform: scale(var(--bs)) rotate(12deg);
+  }
+}
+@keyframes introRock {
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(-16deg);
+  }
+}
+@keyframes introFade {
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes introTick {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-6.5em); /* 5 rows of 1.3em */
+  }
+}
+@keyframes introCount {
+  0% {
+    --intro-n: 0;
+  }
+  100% {
+    --intro-n: 100;
+  }
+}
+@keyframes introFill {
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes introPunch {
+  100% {
+    transform: scale(1.12);
+  }
+}
+@keyframes introHide {
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes introWipeIn {
+  0% {
+    transform: translateY(101%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes introWipeOut {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-101%);
+  }
+}
+@keyframes introDone {
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes introSkip {
+  0% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}

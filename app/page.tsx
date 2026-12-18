@@ -1,6 +1,7 @@
 import Footer from "./components/Footer";
 import GlobalFx from "./components/GlobalFx";
 import Hero from "./components/Hero";
+import Intro from "./components/Intro";
 import Marquee from "./components/Marquee";
 import MusicToggle from "./components/MusicToggle";
 import Nav from "./components/Nav";
@@ -14,6 +15,7 @@ import Vibes from "./components/Vibes";
 export default function Home() {
   return (
     <>
+      <Intro />
       <GlobalFx />
       <MusicToggle />
       <Nav />
