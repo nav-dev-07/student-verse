@@ -1693,8 +1693,9 @@ input[type="range"].zine::-moz-range-thumb {
   align-items: center;
   gap: 10px;
 }
-/* entrance, 1s after load: the record rolls in from the right edge, then the
-   sticker pops in beside it */
+/* entrance, 1s after the intro has gone (its delay is paused while the intro
+   is up — see "intro splash"): the record rolls in from the right edge, then
+   the sticker pops in beside it */
 .music .vinyl {
   animation: vinylIn 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15) 1s both;
 }
@@ -2031,8 +2032,12 @@ input[type="range"].zine::-moz-range-thumb {
     introWipeIn 0.3s cubic-bezier(0.7, 0, 0.3, 1) calc(2.75s + var(--i) * 40ms) both,
     introWipeOut 0.55s cubic-bezier(0.7, 0, 0.3, 1) calc(3.25s + var(--i) * 40ms) forwards;
 }
-/* the hero headline waits for the intro, so it rises as the page is revealed */
-body:has(.intro) .hero h1 .line > span {
+/* the hero headline and the music pop-up wait for the intro: their animations
+   (delays included) stay paused until it is removed, so the headline rises as
+   the page is revealed and the vinyl rolls in 1s after that */
+body:has(.intro) .hero h1 .line > span,
+body:has(.intro) .music .vinyl,
+body:has(.intro) .music .music-label {
   animation-play-state: paused;
 }
 
