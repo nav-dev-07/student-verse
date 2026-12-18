@@ -20,7 +20,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "STUDENTVERSE — The Campus Zine",
+  title: "StudentVerse",
   description: "Deals built for students. Scratch, spin, tear and slap stickers on everything.",
 };
 
