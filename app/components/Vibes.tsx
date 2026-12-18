@@ -109,7 +109,7 @@ export default function Vibes() {
 
   return (
     <section className="vibes" id="vibes">
-      <Image ref={burger} src="/zine/zine-burger.jpg" alt="" width={1254} height={1254} className="burger-float" />
+      <Image ref={burger} src="/zine/zine-burger.webp" alt="" width={1254} height={1254} className="burger-float" />
       <div className="wrap" style={{ position: "relative" }}>
         <div className="sec-head vibes-head">
           <div data-reveal>

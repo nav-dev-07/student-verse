@@ -154,7 +154,7 @@ export default function Orbit() {
                 <Image src="/zine/logo.png" alt="" width={32} height={31} />
                 <div className="display">ORBIT</div>
                 <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden>
-                  <path d="M3 6h18M3 12h18M3 18h18" stroke="#111" strokeWidth="2.4" strokeLinecap="round" />
+                  <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
                 </svg>
               </div>
               <div className="chat" ref={chat}>

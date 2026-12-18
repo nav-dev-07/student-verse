@@ -119,7 +119,7 @@ export default function Hero() {
       </div>
 
       <div className="hint">psst — fling the stickers, or click around the coffee ↗</div>
-      <Zigzag color={C.paper} height={120} />
+      <Zigzag color="var(--page)" height={120} />
     </section>
   );
 }

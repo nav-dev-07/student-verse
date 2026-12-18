@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { confetti } from "./confetti";
+import ThemeToggle from "./ThemeToggle";
 
 const LINKS = [
   ["VIBES", "#vibes"],
@@ -66,6 +67,7 @@ export default function Nav() {
             </a>
           ))}
         </nav>
+        <ThemeToggle />
         <a href="#footer" className="btn press shadow-white" data-cursor="YES!">
           GET THE APP
         </a>

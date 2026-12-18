@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Inter, Space_Mono } from "next/font/google";
+import { THEME_SCRIPT } from "./components/theme";
 import "./globals.css";
 
 const anton = Anton({
@@ -26,7 +27,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${anton.variable} ${spaceMono.variable} ${inter.variable}`}>
+    // the inline script sets data-theme before the first paint, so React must accept the attribute it added
+    <html lang="en" className={`${anton.variable} ${spaceMono.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );
